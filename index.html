@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What should I quote?</title>
+<meta name="description" content="A brief just landed and you need a number. Put in the length and your rate, tick what the client is also asking for, and send the breakdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FAF7F2;--card:#FFF;--ink:#1A1614;--mut:#6E6560;--line:#E6DFD6;--soft:#F3EEE7;
+        --acc:#6A2E4D;--acc-soft:#F5E9EF}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-size:16px;
+       font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .tn{font-variant-numeric:tabular-nums}
+  .hide{display:none!important}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px 130px}
+
+  header{padding:30px 0 18px}
+  h1{margin:0;font-family:Fraunces,serif;font-size:38px;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .sub{font-size:15px;color:var(--mut);margin-top:10px;line-height:1.55;max-width:50ch}
+  .badge{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);
+         border:1px solid #EBD5E0;border-radius:999px;padding:6px 13px;margin-top:14px}
+  @media(max-width:600px){h1{font-size:30px}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .card h2{margin:0 0 3px;font-family:Fraunces,serif;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .card .lead{font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:15px}
+
+  label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+        color:var(--mut);margin:0 0 5px}
+  label .n{text-transform:none;letter-spacing:0;font-weight:400}
+  input,select{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:9px;padding:10px 11px;-webkit-appearance:none;appearance:none}
+  input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+  input[type=range]{padding:0}
+  .f{margin-bottom:13px}
+  .f:last-child{margin-bottom:0}
+  .pair{display:grid;grid-template-columns:1fr 128px;gap:8px}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:5px;line-height:1.5}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),
+    linear-gradient(135deg,var(--mut) 50%,transparent 50%);
+    background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+
+  .btn{font-family:inherit;font-size:14px;font-weight:600;padding:11px 16px;border-radius:9px;
+       border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+  .btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.g:hover{background:var(--soft)}
+  .btn.w{width:100%}
+  .btn.s{padding:8px 12px;font-size:13px}
+
+  .quote{background:var(--ink);color:#FAF7F2;border-radius:16px;padding:22px 20px;margin-bottom:14px}
+  .quote .k{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#A79C95}
+  .quote .v{font-family:Fraunces,serif;font-size:46px;font-weight:600;letter-spacing:-.03em;
+            margin-top:4px;line-height:1}
+  @media(max-width:600px){.quote .v{font-size:35px}}
+  .quote .sub2{font-size:13.5px;color:#C4BAB2;margin-top:9px;line-height:1.55}
+  .quote .rows{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);
+               font-size:13px;line-height:1.9}
+  .quote .ln{display:flex;justify-content:space-between;gap:14px;color:#D6CDC6}
+  .quote .ln b{color:#FAF7F2;font-weight:600;white-space:nowrap}
+  .quote .ln.tot{border-top:1px solid rgba(255,255,255,.16);margin-top:7px;padding-top:8px;color:#FAF7F2}
+
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);
+       border-radius:10px;margin-bottom:9px;background:var(--soft)}
+  .opt input[type=checkbox]{width:18px;height:18px;flex:0 0 auto;margin-top:2px;
+       appearance:auto;-webkit-appearance:checkbox}
+  .opt .t{flex:1;min-width:0}
+  .opt .t b{font-size:14px;font-weight:600;display:block}
+  .opt .t span{font-size:12px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
+
+  .xtra{display:grid;grid-template-columns:1fr 92px 92px 38px;gap:7px;align-items:center;margin-bottom:8px}
+  .xtra input,.xtra select{padding:9px 10px;font-size:14px}
+  .xtra .rm{width:38px;height:38px;border:1px solid var(--line);background:var(--card);
+            border-radius:8px;color:var(--mut);cursor:pointer;font-size:16px}
+  @media(max-width:560px){.xtra{grid-template-columns:1fr 1fr}.xtra .rm{width:100%}}
+
+  details.helper{background:var(--card);border:1px solid var(--line);border-radius:14px;
+                 margin-bottom:14px;overflow:hidden}
+  details.helper>summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:14.5px;
+    font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  details.helper>summary::-webkit-details-marker{display:none}
+  details.helper[open]>summary{border-bottom:1px solid var(--line)}
+  details.helper .body{padding:18px}
+  .chev{color:var(--mut);font-size:12px;transition:transform .18s}
+  details[open] .chev{transform:rotate(90deg)}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(250,247,242,.96);
+       backdrop-filter:blur(10px);border-top:1px solid var(--line);
+       padding:11px 16px calc(11px + env(safe-area-inset-bottom));z-index:30}
+  .bar .in{max-width:820px;margin:0 auto;display:flex;gap:9px;align-items:center}
+  .bar .lab{flex:1;min-width:0}
+  .bar .lab .k{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .bar .lab .v{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .sheet{position:fixed;inset:0;background:rgba(26,22,20,.55);z-index:60;display:none;
+         align-items:flex-end;justify-content:center}
+  .sheet.on{display:flex}
+  .sheet .in{background:#fff;width:100%;max-width:500px;border-radius:16px 16px 0 0;
+    padding:26px 22px calc(26px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
+  @media(min-width:640px){.sheet{align-items:center}.sheet .in{border-radius:16px}}
+  .sheet h3{margin:0 0 8px;font-family:Fraunces,serif;font-size:21px;font-weight:600;letter-spacing:-.02em}
+  .sheet p{margin:0 0 15px;font-size:14px;line-height:1.6;color:var(--mut)}
+  .skip{font-family:inherit;background:none;border:0;color:var(--mut);font-size:13px;
+        cursor:pointer;padding:13px 4px 0;text-decoration:underline;text-underline-offset:2px}
+  .quotebox{font-size:13px;line-height:1.7;background:var(--soft);border:1px solid var(--line);
+            border-radius:9px;padding:13px;white-space:pre-wrap;max-height:250px;overflow-y:auto;
+            margin-bottom:12px}
+
+  /* ---------- the estimate document ---------- */
+  .docWrap{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .doc{--dk:#15120F;--dm:#6E6560;--dl:#E4DDD3;--da:#6A2E4D;
+       background:#fff;color:var(--dk);padding:44px 42px;
+       font-family:'Instrument Sans',sans-serif;font-size:13px;line-height:1.6}
+  .doc .top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;
+            padding-bottom:20px;border-bottom:1px solid var(--dl)}
+  .doc .top .me{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .doc .top .me span{display:block;font-size:12px;color:var(--dm);font-weight:400;margin-top:3px}
+  .doc .top .meta{text-align:right;font-size:11.5px;color:var(--dm);line-height:1.7;white-space:nowrap}
+  .doc .top .meta b{color:var(--dk);font-weight:600}
+  .doc h1{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:24px 0 4px;line-height:1.15}
+  .doc .forwho{font-size:12.5px;color:var(--dm);margin-bottom:26px}
+  .doc h2{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+          color:var(--dm);margin:0 0 10px}
+  .doc section{margin-bottom:24px}
+  .doc table{width:100%;border-collapse:collapse}
+  .doc td{padding:8px 0;border-bottom:1px solid var(--dl);vertical-align:top}
+  .doc td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .doc tr:last-child td{border-bottom:0}
+  .doc .tot td{border-top:1px solid var(--dl);border-bottom:0;padding-top:11px;
+               font-weight:600}
+  /* The headline block, same as on screen — a client should see the number
+     before they see the arithmetic. */
+  .doc .headline{background:var(--dk);color:#fff;border-radius:12px;padding:20px 22px;
+                 margin:0 0 24px}
+  .doc .headline .k{font-size:9.5px;font-weight:700;letter-spacing:.15em;
+                    text-transform:uppercase;color:rgba(255,255,255,.62)}
+  .doc .headline .v{font-size:34px;font-weight:700;letter-spacing:-.03em;margin-top:4px;
+                    line-height:1;font-variant-numeric:tabular-nums}
+  .doc .headline .n{font-size:11.5px;color:rgba(255,255,255,.72);margin-top:7px}
+  .doc[data-t="serif"] .headline .v{font-family:Fraunces,serif;font-weight:600;font-size:37px}
+  .doc[data-t="block"] .headline{background:var(--da)}
+  .doc[data-t="mono"] .headline{border-radius:0}
+  .doc .terms{font-size:11.5px;color:var(--dm);line-height:1.85}
+  .doc .terms b{color:var(--dk);font-weight:600}
+  .doc .sig{margin-top:28px;padding-top:18px;border-top:1px solid var(--dl);
+            font-size:11px;color:var(--dm);display:flex;justify-content:space-between;gap:20px}
+
+  .doc[data-t="serif"]{font-family:Fraunces,serif;background:#FCFAF6}
+  .doc[data-t="serif"] h1{font-weight:600;font-size:29px;letter-spacing:-.02em}
+  .doc[data-t="serif"] .top .me{font-size:17px;font-weight:600}
+  .doc[data-t="serif"] h2,.doc[data-t="serif"] .top .meta,
+  .doc[data-t="serif"] .terms,.doc[data-t="serif"] .sig{font-family:'Instrument Sans',sans-serif}
+  .doc[data-t="serif"] td{border-bottom-color:#E8E0D3}
+
+  .doc[data-t="block"]{padding:0}
+  .doc[data-t="block"] .band{background:var(--da);color:#fff;padding:32px 42px 26px;margin-bottom:0}
+  .doc[data-t="block"] .band .top{border-bottom:0;padding-bottom:0}
+  .doc[data-t="block"] .band .me,.doc[data-t="block"] .band h1{color:#fff}
+  .doc[data-t="block"] .band .me span,.doc[data-t="block"] .band .meta,
+  .doc[data-t="block"] .band .meta b,.doc[data-t="block"] .band .forwho{color:rgba(255,255,255,.82)}
+  .doc[data-t="block"] .band h1{margin-top:22px;font-size:30px}
+  .doc[data-t="block"] .body{padding:30px 42px 40px}
+  .doc[data-t="block"] .tot td{border-top-color:var(--da)}
+
+  .doc[data-t="mono"]{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px}
+  .doc[data-t="mono"] h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .doc[data-t="mono"] h2{letter-spacing:.18em;font-size:9.5px}
+  .doc[data-t="mono"] td{border-bottom:1px dashed var(--dl)}
+  .doc[data-t="mono"] .tot td{border-top:2px solid var(--dk)}
+
+  .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:11px}
+  .th{border:1.5px solid var(--line);border-radius:9px;padding:0;cursor:pointer;background:#fff;
+      overflow:hidden;font-family:inherit}
+  .th[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+  .th .sw{height:30px;display:block}
+  .th .nm{font-size:10px;font-weight:600;padding:5px 3px;color:var(--mut);display:block}
+  .swatches{display:flex;gap:7px;flex-wrap:wrap}
+  .sw2{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;
+       padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .sw2[aria-pressed="true"]{border-color:var(--ink)}
+
+  @media print{
+    @page{size:A4;margin:14mm}
+    .wrap,.bar,.toast,#gate,#quoteSheet{display:none!important}
+    #docSheet{position:static!important;display:block!important;background:#fff!important;
+              inset:auto!important}
+    #docSheet .in{max-width:none!important;width:auto!important;padding:0!important;
+                  border-radius:0!important;max-height:none!important;overflow:visible!important}
+    #docSheet .noprint{display:none!important}
+    .docWrap{border:0;border-radius:0}
+    .doc{padding:0}
+    .doc[data-t="block"] .band{padding:26px 30px 22px;-webkit-print-color-adjust:exact;
+                               print-color-adjust:exact}
+    .doc[data-t="block"] .body{padding:26px 30px 0}
+    .doc section{page-break-inside:avoid}
+  }
+
+  .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);
+    color:#fff;font-size:13px;font-weight:600;padding:10px 17px;border-radius:999px;z-index:70;
+    opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+  .toast.on{opacity:1}
+
+  .foot{text-align:center;font-size:12px;color:var(--mut);line-height:1.75;padding:26px 0 14px}
+  .credit{max-width:470px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+          border-radius:13px;padding:19px 20px;text-align:center}
+  .credit .w{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .credit .m{font-size:12.5px;color:var(--mut);line-height:1.6;margin:6px 0 14px}
+  .credit .l{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+  .credit a{font-size:12.5px;font-weight:600;text-decoration:none;color:var(--acc);
+            background:var(--acc-soft);border:1px solid #EBD5E0;border-radius:999px;padding:7px 14px}
+  .credit .news{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+  .credit .news b{font-size:12.5px;font-weight:700;display:block}
+  .credit .news p{font-size:12px;color:var(--mut);margin:4px 0 11px;line-height:1.5}
+  .credit .news .fine{font-size:11px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="sheet" id="gate">
+  <div class="in">
+    <h3>Before you start</h3>
+    <p id="gateCopy">This is free and always will be. If it's useful, joining the newsletter
+      is the only thing I ask in return &mdash; I'll let you know when the next tool drops.</p>
+    <div class="f"><input id="gateEmail" type="email" placeholder="you@example.com"></div>
+    <button class="btn w" type="button" onclick="submitGate()" id="gateBtn">Join my newsletter</button>
+    <div style="text-align:center"><button class="skip" id="gateSkip" type="button"
+      onclick="closeGate(true)">No thanks, just let me in</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="quoteSheet" onclick="if(event.target===this)close_('quoteSheet')">
+  <div class="in">
+    <h3>Ready to send</h3>
+    <p>Itemised on purpose. One lump sum invites haggling; separate lines each have to be
+      argued with individually.</p>
+    <div class="quotebox" id="quoteText"></div>
+    <div style="display:flex;gap:9px">
+      <button class="btn g" style="flex:1" type="button" onclick="close_('quoteSheet')">Close</button>
+      <button class="btn" style="flex:1" type="button" onclick="copyQuote()">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="docSheet" onclick="if(event.target===this)close_('docSheet')">
+  <div class="in" style="max-width:720px">
+    <div class="noprint">
+      <h3>Your estimate</h3>
+      <p>A proper document you can send. Text stays selectable, so a client can copy
+        figures straight out of it.</p>
+      <label>Design</label>
+      <div class="themes" id="docThemes"></div>
+      <label>Accent</label>
+      <div class="swatches" id="docSwatches" style="margin-bottom:14px"></div>
+    </div>
+    <div class="docWrap"><div class="doc" id="doc" data-t="plain"></div></div>
+    <div class="noprint" style="margin-top:14px">
+      <div style="display:flex;gap:9px">
+        <button class="btn g" style="flex:1" type="button" onclick="close_('docSheet')">Close</button>
+        <button class="btn" style="flex:1" type="button" onclick="exportPdf()">Save as PDF</button>
+      </div>
+      <div class="hint" style="text-align:center;margin-top:9px">This opens your browser's
+        print window. Choose <b>Save as PDF</b> as the destination, not a printer.</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <header>
+    <h1>What should I quote?</h1>
+    <div class="sub">A brief just landed and they've asked for your number. Two fields and a
+      few tick boxes, and you have a quote you can defend.</div>
+    <span class="badge">Nothing leaves your device</span>
+  </header>
+
+  <div id="quote"></div>
+
+  <div class="card">
+    <h2>The project</h2>
+    <div class="lead">Your honest estimate of the work, and what you charge.</div>
+    <div class="f"><label for="pname">What is it</label>
+      <input id="pname" placeholder="e.g. Brand identity for a coffee startup"></div>
+    <div class="f">
+      <label for="disc">What kind of work</label>
+      <select id="disc"></select>
+    </div>
+    <div class="f">
+      <label>What you're delivering</label>
+      <div id="delivs"></div>
+      <div id="ownDelivs"></div>
+      <button class="btn g w s" type="button" onclick="addDeliv()">+ Something not listed</button>
+      <div class="hint">Day estimates are a starting point from typical scopes. Change any of
+        them &mdash; you know your own pace.</div>
+    </div>
+    <div class="f">
+      <label for="dur">Total days <span class="n">— override if you disagree</span></label>
+      <div class="pair">
+        <input id="dur" inputmode="decimal" placeholder="0">
+        <select id="durUnit">
+          <option value="1">days</option>
+          <option value="5">weeks</option>
+          <option value="21">months</option>
+        </select>
+      </div>
+      <div class="hint" id="durHint">Working days, not calendar days.</div>
+    </div>
+    <div class="f" style="margin-bottom:0">
+      <label for="rate">Your rate</label>
+      <div class="pair">
+        <input id="rate" inputmode="numeric" placeholder="e.g. 8000">
+        <select id="rateUnit">
+          <option value="day">per day</option>
+          <option value="hour">per hour</option>
+          <option value="flat">whole job</option>
+        </select>
+      </div>
+      <div class="hint">Don't know yours? There's a box below that works one out.</div>
+    </div>
+    <div class="f" style="margin-top:13px">
+      <label for="exp">Experience premium <span class="n">— raises the rate, never the days</span></label>
+      <select id="exp">
+        <option value="0" selected>None — my rate already reflects it</option>
+        <option value="10">+10%</option>
+        <option value="20">+20%</option>
+        <option value="30">+30%</option>
+        <option value="40">+40%</option>
+      </select>
+      <div class="hint">Ten years of experience doesn't make the same job take fewer days
+        &mdash; it makes it better. So seniority belongs on the rate, not the timeline.
+        Leave it at none if your rate already accounts for it.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What else are they asking for</h2>
+    <div class="lead">The things freelancers hand over free and regret later.</div>
+    <div class="opt">
+      <input type="checkbox" id="optRush" onchange="render()">
+      <div class="t"><b>They need it fast</b>
+        <span>A squeezed timeline means turning other work away. (+30%)</span></div>
+    </div>
+    <div class="opt">
+      <input type="checkbox" id="optRev" onchange="render()">
+      <div class="t"><b>More than two rounds of revisions</b>
+        <span>Open-ended feedback is the most common way a project loses money. (+20%)</span></div>
+    </div>
+    <div class="opt">
+      <input type="checkbox" id="optUsage" onchange="render()">
+      <div class="t"><b>Full ownership or licence transfer</b>
+        <span>You can't reuse or resell any of it afterwards. (+25%)</span></div>
+    </div>
+    <div class="opt">
+      <input type="checkbox" id="optMeet" onchange="render()">
+      <div class="t"><b>Lots of calls and check-ins</b>
+        <span>Meeting time is time you aren't producing anything. (+15%)</span></div>
+    </div>
+    <div class="opt">
+      <input type="checkbox" id="optVague" onchange="render()" checked>
+      <div class="t"><b>The brief isn't fully nailed down</b>
+        <span>A buffer for the scope that always turns up later. (+15%)</span></div>
+    </div>
+
+    <label style="margin-top:16px">Anything else</label>
+    <div id="extras"></div>
+    <button class="btn g w s" type="button" onclick="addExtra()">+ Add your own line</button>
+    <div class="hint">Travel, printing, a stock licence, a subcontractor &mdash; as a
+      percentage or a fixed amount.</div>
+  </div>
+
+  <details class="helper" id="past">
+    <summary><span>Price it off a past project</span><span class="chev">&#9656;</span></summary>
+    <div class="body">
+      <div class="lead" style="margin-bottom:15px">The strongest anchor you have is what you
+        charged last time for something comparable.</div>
+      <div class="r2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="f"><label for="pastFee">What you charged</label>
+          <input id="pastFee" inputmode="numeric" placeholder="e.g. 90000"></div>
+        <div class="f"><label for="pastDays">Days it actually took</label>
+          <input id="pastDays" inputmode="decimal" placeholder="e.g. 14"></div>
+      </div>
+      <div class="f"><label for="pastAdj">Since then</label>
+        <select id="pastAdj">
+          <option value="1.00">Nothing much has changed</option>
+          <option value="1.15">I've got noticeably better (+15%)</option>
+          <option value="1.30">I was underpricing badly (+30%)</option>
+          <option value="0.90">That one was priced high (−10%)</option>
+        </select></div>
+      <div id="pastOut" class="hint" style="font-size:13.5px;line-height:1.6"></div>
+      <button class="btn w s" type="button" onclick="usePast()" style="margin-top:13px">Use this as my rate</button>
+    </div>
+  </details>
+
+  <details class="helper" id="helper">
+    <summary><span>No past project? Work one out from what you need to earn</span><span class="chev">&#9656;</span></summary>
+    <div class="body">
+      <div class="lead" style="margin-bottom:15px">Two questions, no annual planning.</div>
+      <div class="f"><label for="want">What you'd like to earn in a month <span class="n">— after tax</span></label>
+        <input id="want" inputmode="numeric" placeholder="e.g. 100000"></div>
+      <div class="f">
+        <label for="bdays">Days a month you can actually bill &mdash; <span id="bdaysV">14</span></label>
+        <input id="bdays" type="range" min="5" max="22" value="14">
+        <div class="hint">There are about 22 working days in a month. Pitching, admin,
+          invoicing and chasing payment eat several, so billing more than 15 is rare.</div>
+      </div>
+      <div class="f"><label for="htax">Set aside for tax %</label>
+        <input id="htax" inputmode="decimal" placeholder="20"></div>
+      <div id="helperOut" class="hint" style="font-size:13.5px;line-height:1.6"></div>
+      <button class="btn w s" type="button" onclick="useHelper()" style="margin-top:13px">Use this as my rate</button>
+    </div>
+  </details>
+
+  <div class="card">
+    <h2>For the document</h2>
+    <div class="lead">Only needed if you're exporting a PDF to send.</div>
+    <div class="pair" style="grid-template-columns:1fr 1fr;margin-bottom:13px">
+      <div><label for="youName">You or your studio</label>
+        <input id="youName" placeholder="e.g. Mallika S."></div>
+      <div><label for="youMail">Your email</label>
+        <input id="youMail" placeholder="you@example.com"></div>
+    </div>
+    <div class="pair" style="grid-template-columns:1fr 1fr">
+      <div><label for="clientName">Client</label>
+        <input id="clientName" placeholder="Who it's for"></div>
+      <div><label for="cur">Currency</label><select id="cur"></select></div>
+    </div>
+  </div>
+
+  <div class="foot">Runs entirely in your browser. Your numbers stay on this device.<br>
+    Free forever, no account.</div>
+
+  <!-- ============ EDIT YOUR DETAILS HERE ============ -->
+  <div class="credit">
+    <div class="w">Made by Mallika</div>
+    <div class="m">If this helped, please consider following.</div>
+    <div class="l">
+      <a href="https://instagram.com/mallikaux" target="_blank" rel="noopener">@mallikaux</a>
+      <a href="https://www.mallikaux.com" target="_blank" rel="noopener">Website</a>
+      <a href="mailto:work@mallikaux.com">Say hello</a>
+    </div>
+    <div class="news">
+      <b>Be the first to know when new tools drop</b>
+      <p>I build small free tools for creators and freelancers, and write up how each was made.</p>
+      <div class="f"><input id="newsEmail" type="email" placeholder="you@example.com"></div>
+      <button class="btn w" type="button" onclick="subscribe()" id="newsBtn">Join my newsletter</button>
+      <p class="fine">We respect your privacy. Unsubscribe at any time.</p>
+    </div>
+  </div>
+  <!-- ================= END EDIT ZONE ================= -->
+</div>
+
+<div class="bar"><div class="in">
+  <div class="lab"><div class="k">Your quote</div><div class="v tn" id="barLab">&mdash;</div></div>
+  <button class="btn g s" type="button" onclick="reset()">Reset</button>
+  <button class="btn g s" type="button" onclick="openQuote()">Copy text</button>
+  <button class="btn" type="button" onclick="openDoc()">PDF</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var GATE='soft';
+var KIT_FORM_ID='9798685';
+var STORE='quote2';
+
+var CUR=[['INR','\u20B9','en-IN'],['USD','$','en-US'],['EUR','\u20AC','de-DE'],['GBP','\u00A3','en-GB'],
+['AED','AED','en-AE'],['SAR','SAR','ar-SA'],['SGD','S$','en-SG'],['AUD','A$','en-AU'],
+['CAD','C$','en-CA'],['NZD','NZ$','en-NZ'],['ZAR','R','en-ZA'],['MYR','RM','ms-MY'],
+['PHP','\u20B1','en-PH'],['IDR','Rp','id-ID'],['THB','\u0E3F','th-TH'],['JPY','\u00A5','ja-JP'],
+['CHF','CHF','de-CH'],['SEK','kr','sv-SE'],['NOK','kr','nb-NO'],['BRL','R$','pt-BR'],
+['MXN','MX$','es-MX'],['NGN','\u20A6','en-NG'],['KES','KSh','en-KE'],['PKR','Rs','en-PK'],
+['BDT','\u09F3','bn-BD'],['LKR','Rs','si-LK'],['NPR','Rs','ne-NP']];
+
+/* Day ranges, not prices. How long a scope typically takes is craft knowledge I
+   can offer honestly; what it's worth in your market and currency is not. Every
+   figure here is editable for exactly that reason. */
+var WORK={
+ brand:{name:'Brand and identity',items:[
+   ['Logo only',3],['Logo plus basic identity',6],['Full identity system',12],
+   ['Brand guidelines document',4],['Packaging design',7]]},
+ web:{name:'Web and product',items:[
+   ['Landing page',4],['Website, 5 to 7 pages',10],['App screens, 10 to 15',12],
+   ['Design system or component library',15],['Clickable prototype',3],
+   ['Responsive versions of an existing design',4]]},
+ content:{name:'Content and social',items:[
+   ['Social template set of 10',4],['Pitch or investor deck',5],
+   ['Presentation design',3],['Email template set',3],['Ad creative set',4]]},
+ research:{name:'Research and strategy',items:[
+   ['User interviews and synthesis',6],['Usability test and report',5],
+   ['UX audit',4],['Competitor and market review',3],['Information architecture',4]]},
+ craft:{name:'Production',items:[
+   ['Illustration set',5],['Motion or animation',4],['Icon set',3],
+   ['Copywriting pass',3],['Developer handoff and specs',3]]}
+};
+
+var ADDONS=[['optRush',0.30,'Fast turnaround'],['optRev',0.20,'Extra revision rounds'],
+  ['optUsage',0.25,'Full ownership / licence transfer'],['optMeet',0.15,'Calls and check-ins'],
+  ['optVague',0.15,'Buffer for undefined scope']];
+var FIELDS=['pname','disc','exp','dur','durUnit','rate','rateUnit','cur','want','bdays','htax',
+  'pastFee','pastDays','pastAdj','youName','youMail','clientName'];
+
+var DOC_THEMES=[['plain','Clean','linear-gradient(180deg,#fff 55%,#E4DDD3 55%,#E4DDD3 60%,#fff 60%)'],
+  ['serif','Editorial','linear-gradient(180deg,#FCFAF6 60%,#15120F 60%,#15120F 64%,#FCFAF6 64%)'],
+  ['block','Block','linear-gradient(180deg,var(--docacc) 46%,#fff 46%)'],
+  ['mono','Technical','repeating-linear-gradient(180deg,#fff 0 7px,#EFEAE2 7px 8px)']];
+var DOC_ACCENTS=['#6A2E4D','#15120F','#1B5E4B','#8A3B22','#27407A','#6B4A1F'];
+var DOC_T='plain',DOC_A=DOC_ACCENTS[0];
+var CHECKS=['optRush','optRev','optUsage','optMeet','optVague'];
+
+function $(i){return document.getElementById(i)}
+function n(v){var x=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(x)?0:x}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function curInfo(){var c=$('cur').value||'INR';
+  for(var i=0;i<CUR.length;i++)if(CUR[i][0]===c)return CUR[i];return CUR[0]}
+function money(v){var c=curInfo();
+  try{return new Intl.NumberFormat(c[2],{style:'currency',currency:c[0],
+    maximumFractionDigits:0}).format(Math.round(n(v)))}
+  catch(e){return c[1]+' '+Math.round(n(v))}}
+var tt;function toast(m){var e=$('toast');e.textContent=m;e.classList.add('on');
+  clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2400)}
+
+/* ---------- deliverables ---------- */
+var PICKED={};
+function renderDelivs(){
+  var d=$('disc').value||'brand',set=WORK[d];
+  $('delivs').innerHTML=set.items.map(function(it,i){
+    var key=d+':'+i, on=!!PICKED[key];
+    var days=on?PICKED[key]:it[1];
+    return '<div class="opt"><input type="checkbox" '+(on?'checked ':'')+
+      'onchange="toggleDeliv(\''+key+'\','+it[1]+',this.checked)">'+
+      '<div class="t"><b>'+esc(it[0])+'</b>'+
+      '<span>Typically about '+it[1]+' day'+(it[1]>1?'s':'')+'</span></div>'+
+      '<input style="width:74px;padding:8px" inputmode="decimal" value="'+days+'" '+
+      (on?'':'disabled ')+'onchange="setDeliv(\''+key+'\',this.value)" aria-label="Days">'+
+      '</div>';
+  }).join('');
+}
+function toggleDeliv(key,def,on){
+  if(on)PICKED[key]=def; else delete PICKED[key];
+  renderDelivs();autoDays();
+}
+function setDeliv(key,v){PICKED[key]=n(v)||0;autoDays()}
+function addDeliv(label,days){
+  var d=document.createElement('div');d.className='xtra';
+  d.innerHTML='<input class="dl" placeholder="e.g. Signage design" value="'+esc(label||'')+'">'+
+    '<input class="dd" inputmode="decimal" placeholder="days" value="'+esc(days==null?'':days)+'">'+
+    '<span style="font-size:12px;color:var(--mut)">days</span>'+
+    '<button class="rm" type="button" onclick="this.closest(\'.xtra\').remove();autoDays()">&times;</button>';
+  $('ownDelivs').appendChild(d);
+  d.querySelectorAll('input').forEach(function(el){el.addEventListener('input',autoDays)});
+  autoDays();
+}
+function readOwnDelivs(){
+  return [].map.call(document.querySelectorAll('#ownDelivs .xtra'),function(e){
+    return {label:e.querySelector('.dl').value.trim(),days:n(e.querySelector('.dd').value)};
+  }).filter(function(x){return x.label&&x.days});
+}
+function pickedList(){
+  var out=[],d=$('disc').value||'brand';
+  Object.keys(PICKED).forEach(function(k){
+    var p=k.split(':'),set=WORK[p[0]];
+    if(set&&set.items[p[1]])out.push({label:set.items[p[1]][0],days:PICKED[k]});
+  });
+  return out.concat(readOwnDelivs());
+}
+/** Days come from the scope and nothing else. Experience does not make the same
+    work take less time — it makes it better, with fewer wrong turns — so letting
+    seniority shrink the estimate produced the absurd result of experienced people
+    quoting less for identical work. */
+function autoDays(){
+  var list=pickedList();
+  if(!list.length){render();return}
+  var raw=list.reduce(function(a,x){return a+x.days},0);
+  $('dur').value=Math.max(0.5,Math.round(raw*2)/2);
+  $('durUnit').value='1';
+  render();
+}
+
+/* ---------- your own lines ---------- */
+function addExtra(label,val,kind){
+  var d=document.createElement('div');d.className='xtra';
+  d.innerHTML='<input class="xl" placeholder="e.g. Travel to the shoot" value="'+esc(label||'')+'">'+
+    '<input class="xv" inputmode="decimal" placeholder="0" value="'+esc(val==null?'':val)+'">'+
+    '<select class="xk"><option value="pct"'+(kind!=='flat'?' selected':'')+'>%</option>'+
+    '<option value="flat"'+(kind==='flat'?' selected':'')+'>amount</option></select>'+
+    '<button class="rm" type="button" onclick="this.closest(\'.xtra\').remove();render()">&times;</button>';
+  $('extras').appendChild(d);
+  d.querySelectorAll('input,select').forEach(function(el){
+    el.addEventListener('input',render);el.addEventListener('change',render)});
+  render();
+}
+function readExtras(){
+  return [].map.call(document.querySelectorAll('#extras .xtra'),function(e){
+    return {label:e.querySelector('.xl').value.trim(),
+            val:n(e.querySelector('.xv').value),
+            kind:e.querySelector('.xk').value};
+  }).filter(function(x){return x.label&&x.val});
+}
+
+/* ---------- the quote ----------
+   Percentages compound on the running total; fixed amounts are added at the end,
+   so a travel cost never gets inflated by a rush surcharge. */
+function calc(){
+  var days=n($('dur').value)*n($('durUnit').value);
+  var rate=n($('rate').value),unit=$('rateUnit').value;
+  var base=0,basis='';
+  if(unit==='flat'){base=rate;basis='Project fee';}
+  else if(unit==='hour'){base=days*8*rate;
+    basis=Math.round(days)+' days \u00D7 8 hours \u00D7 '+money(rate);}
+  else{base=days*rate;basis=Math.round(days)+' days \u00D7 '+money(rate);}
+
+  var run=base,lines=[],ex=readExtras();
+  var prem=n($('exp')?$('exp').value:0)/100;
+  if(prem>0){var pa=run*prem;lines.push(['Experience premium +'+Math.round(prem*100)+'%',pa]);run+=pa}
+  ADDONS.forEach(function(a){
+    if($(a[0]).checked){var add=run*a[1];lines.push([a[2]+' +'+Math.round(a[1]*100)+'%',add]);run+=add}
+  });
+  ex.forEach(function(x){
+    if(x.kind==='pct'){var add=run*(x.val/100);lines.push([x.label+' +'+x.val+'%',add]);run+=add}
+  });
+  ex.forEach(function(x){
+    if(x.kind==='flat'){lines.push([x.label,x.val]);run+=x.val}
+  });
+  return {days:days,base:base,basis:basis,lines:lines,total:run,perDay:days>0?run/days:0};
+}
+
+function render(){
+  var q=calc();
+  $('durHint').textContent=q.days>0
+    ? 'That is '+Math.round(q.days)+' working days.'
+    : 'Working days, not calendar days.';
+
+  if(q.total>0){
+    var rows='<div class="ln"><span>'+esc(q.basis)+'</span><b>'+money(q.base)+'</b></div>';
+    q.lines.forEach(function(l){
+      rows+='<div class="ln"><span>'+esc(l[0])+'</span><b>+'+money(l[1])+'</b></div>'});
+    rows+='<div class="ln tot"><span>Total</span><b>'+money(q.total)+'</b></div>';
+    if(q.days>0&&$('rateUnit').value!=='flat')
+      rows+='<div class="ln" style="margin-top:6px"><span>Works out at</span><b>'+
+        money(q.perDay)+' a day</b></div>';
+    $('quote').innerHTML='<div class="quote"><div class="k">Quote this</div>'+
+      '<div class="v tn">'+money(q.total)+'</div>'+
+      '<div class="sub2">Every line below stands on its own, which is what makes a number '+
+      'hold up when they push back.</div>'+
+      '<div class="rows">'+rows+'</div></div>';
+    $('barLab').textContent=money(q.total);
+  }else{
+    $('quote').innerHTML='<div class="card" style="text-align:center;color:var(--mut);font-size:14px">'+
+      'Put in how long it will take and what you charge.</div>';
+    $('barLab').innerHTML='&mdash;';
+  }
+
+  var pf=n($('pastFee').value),pd=n($('pastDays').value),pa=n($('pastAdj').value)||1;
+  if(pf>0&&pd>0){
+    PAST_DAY=(pf/pd)*pa;
+    $('pastOut').innerHTML='That project worked out at <b>'+money(pf/pd)+' a day</b>'+
+      (pa!==1?', which becomes <b>'+money(PAST_DAY)+'</b> with your adjustment':'')+
+      '. On this project\u2019s '+(q.days>0?Math.round(q.days)+' days':'scope')+
+      ' that is a base of <b style="color:var(--acc)">'+money(PAST_DAY*(q.days||0))+'</b>.';
+  }else{PAST_DAY=0;$('pastOut').textContent='Add a past fee and how many days it really took.'}
+
+  var want=n($('want').value),bd=n($('bdays').value)||14,ht=n($('htax').value)/100;
+  $('bdaysV').textContent=$('bdays').value;
+  if(want>0){
+    /* Tax comes off the top, so the invoice has to be grossed up to leave the
+       take-home intact. Dividing at the end is the usual mistake. */
+    var gross=ht<0.95?want/(1-ht):want;
+    HELPER_DAY=gross/bd;
+    $('helperOut').innerHTML='To keep <b>'+money(want)+'</b> after tax you need to invoice '+
+      '<b>'+money(gross)+'</b> a month. Across '+bd+' billable days your floor is '+
+      '<b style="color:var(--acc)">'+money(HELPER_DAY)+' a day</b>. '+
+      'That is a floor, not a target \u2014 aim above it.';
+  }else{$('helperOut').textContent='Put in a monthly figure and a day rate appears.';HELPER_DAY=0}
+
+  save();
+}
+var HELPER_DAY=0,PAST_DAY=0;
+function usePast(){
+  if(!PAST_DAY){toast('Add the fee and the days it took');return}
+  $('rate').value=Math.round(PAST_DAY/100)*100;
+  $('rateUnit').value='day';
+  $('past').open=false;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+  toast('Day rate filled in');
+}
+function useHelper(){
+  if(!HELPER_DAY){toast('Add a monthly figure first');return}
+  $('rate').value=Math.round(HELPER_DAY/100)*100;
+  $('rateUnit').value='day';
+  $('helper').open=false;
+  render();window.scrollTo({top:0,behavior:'smooth'});
+  toast('Day rate filled in');
+}
+
+/* ---------- the estimate document ----------
+   Built as real HTML and printed, not painted to a canvas, so the figures stay
+   selectable and a client can copy them straight out. */
+function fmtDate(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function buildDoc(){
+  var q=calc(),scope=pickedList();
+  var name=($('pname').value||'').trim()||'Project estimate';
+  var you=($('youName').value||'').trim(), mail=($('youMail').value||'').trim();
+  var client=($('clientName').value||'').trim();
+  var today=new Date();
+
+  var head='<div class="top">'+
+    '<div class="me">'+(you?esc(you):'Your name')+
+      (mail?'<span>'+esc(mail)+'</span>':'')+'</div>'+
+    '<div class="meta">Estimate<br><b>'+fmtDate(today)+'</b></div></div>'+
+    '<h1>'+esc(name)+'</h1>'+
+    '<div class="forwho">'+(client?'Prepared for '+esc(client):'&nbsp;')+'</div>';
+
+  var body='';
+  if(scope.length){
+    body+='<section><h2>Scope</h2><table>'+
+      scope.map(function(x){
+        return '<tr><td>'+esc(x.label)+'</td><td class="r">'+x.days+
+          ' day'+(x.days===1?'':'s')+'</td></tr>'}).join('')+
+      '<tr><td><b>Total effort</b></td><td class="r"><b>'+Math.round(q.days)+
+      ' working days</b></td></tr></table></section>';
+  }
+
+  body+='<div class="headline"><div class="k">Total estimate</div>'+
+    '<div class="v">'+money(q.total)+'</div>'+
+    '<div class="n">'+Math.round(q.days)+' working days'+
+    (q.days>0&&$('rateUnit').value!=='flat'?' \u00B7 '+money(q.perDay)+' a day':'')+
+    '</div></div>';
+
+  body+='<section><h2>How that breaks down</h2><table>'+
+    '<tr><td>'+esc(q.basis)+'</td><td class="r">'+money(q.base)+'</td></tr>'+
+    q.lines.map(function(l){
+      return '<tr><td>'+esc(l[0])+'</td><td class="r">'+money(l[1])+'</td></tr>'}).join('')+
+    '<tr class="tot"><td>Total</td><td class="r">'+money(q.total)+'</td></tr>'+
+    '</table></section>';
+
+  body+='<section><h2>Terms</h2><div class="terms">'+
+    '<b>Revisions.</b> Rounds beyond those agreed are quoted separately.<br>'+
+    '<b>Scope.</b> A change to the brief means a revised estimate.<br>'+
+    '<b>Timeline.</b> Dates assume feedback within the agreed windows.<br>'+
+    '<b>Payment.</b> Half up front, the balance on delivery, unless agreed otherwise.'+
+    '</div></section>'+
+    '<div class="sig"><span>Accepted by</span><span>Date</span></div>';
+
+  var d=$('doc');
+  d.setAttribute('data-t',DOC_T);
+  d.style.setProperty('--da',DOC_A);
+  d.innerHTML=DOC_T==='block'
+    ? '<div class="band">'+head+'</div><div class="body">'+body+'</div>'
+    : head+body;
+}
+function openDoc(){
+  if(!(calc().total>0)){toast('Add the scope and your rate first');return}
+  buildDoc();
+  $('docSheet').classList.add('on');
+}
+function exportPdf(){
+  buildDoc();
+  /* A tick before printing so the freshly built document is laid out; some
+     browsers snapshot the page the instant print() is called. */
+  setTimeout(function(){window.print()},60);
+}
+function pickDocTheme(t){DOC_T=t;
+  [].forEach.call(document.querySelectorAll('#docThemes .th'),function(b){
+    b.setAttribute('aria-pressed',b.getAttribute('data-t')===t)});
+  buildDoc();}
+function pickDocAcc(c){DOC_A=c;
+  document.documentElement.style.setProperty('--docacc',c);
+  [].forEach.call(document.querySelectorAll('#docSwatches .sw2'),function(b){
+    b.setAttribute('aria-pressed',b.getAttribute('data-c')===c)});
+  buildDoc();}
+
+/* ---------- sendable ---------- */
+function quoteText(){
+  var q=calc(),name=($('pname').value||'').trim()||'Project';
+  var out=name+'\n\n';
+  var scope=pickedList();
+  if(scope.length){
+    out+='Scope:\n';
+    scope.forEach(function(x){out+='  \u2022 '+x.label+' \u2014 '+x.days+' days\n'});
+    out+='\n';
+  }
+  if(q.days>0)out+='Estimated effort: '+Math.round(q.days)+' working days\n';
+  out+=q.basis+': '+money(q.base)+'\n';
+  if(q.lines.length){
+    out+='\nAlso included:\n';
+    q.lines.forEach(function(l){out+='  \u2022 '+l[0]+' \u2014 '+money(l[1])+'\n'});
+  }
+  out+='\nTotal: '+money(q.total)+'\n';
+  out+='\nTerms:\n';
+  out+='  \u2022 Revisions beyond the agreed rounds are quoted separately\n';
+  out+='  \u2022 A change in scope means a revised estimate\n';
+  out+='  \u2022 The timeline assumes feedback within the agreed windows\n';
+  return out;
+}
+function openQuote(){
+  if(!(calc().total>0)){toast('Add the length and your rate first');return}
+  $('quoteText').textContent=quoteText();
+  $('quoteSheet').classList.add('on');
+}
+function copyQuote(){
+  var t=$('quoteText').textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);
+  toast('Copied');
+}
+
+/* ---------- storage ---------- */
+function save(){
+  try{
+    var o={f:{},c:{},x:readExtras(),p:PICKED,d:readOwnDelivs()};
+    FIELDS.forEach(function(k){if($(k))o.f[k]=$(k).value});
+    CHECKS.forEach(function(k){o.c[k]=$(k).checked});
+    localStorage.setItem(STORE,JSON.stringify(o));
+  }catch(e){}
+}
+function load(){
+  try{
+    var r=localStorage.getItem(STORE);if(!r)return false;
+    var o=JSON.parse(r);
+    FIELDS.forEach(function(k){if(o.f&&o.f[k]!=null&&$(k))$(k).value=o.f[k]});
+    CHECKS.forEach(function(k){if(o.c&&o.c[k]!=null)$(k).checked=!!o.c[k]});
+    (o.x||[]).forEach(function(x){addExtra(x.label,x.val,x.kind)});
+    if(o.p)PICKED=o.p;
+    (o.d||[]).forEach(function(x){addDeliv(x.label,x.days)});
+    return true;
+  }catch(e){return false}
+}
+/* No confirm() here on purpose: if the browser suppresses that dialog the button
+   silently does nothing, which is exactly how it looks broken. */
+function reset(){
+  try{localStorage.removeItem(STORE)}catch(e){}
+  PICKED={};
+  $('extras').innerHTML='';$('ownDelivs').innerHTML='';
+  FIELDS.forEach(function(k){
+    var el=$(k);if(!el)return;
+    if(el.tagName==='SELECT')el.selectedIndex=0; else el.value='';
+  });
+  CHECKS.forEach(function(k){if($(k))$(k).checked=(k==='optVague')});
+  $('htax').value='20';$('bdays').value='14';
+  renderDelivs();render();
+  window.scrollTo({top:0,behavior:'smooth'});
+  toast('Cleared');
+}
+
+/* ---------- newsletter ---------- */
+function postEmail(email,done){
+  if(!KIT_FORM_ID){done(false,'Signup isn\u2019t set up yet');return}
+  var body=new URLSearchParams();body.append('email_address',email);
+  fetch('https://app.kit.com/forms/'+encodeURIComponent(KIT_FORM_ID)+'/subscriptions',
+    {method:'POST',headers:{'Accept':'application/json'},body:body})
+  .then(function(r){r.ok?done(true):done(false,'Kit returned '+r.status)})
+  ['catch'](function(){done(true)});
+}
+function submitGate(){
+  var e=$('gateEmail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(e)){toast('That email doesn\u2019t look right');return}
+  var b=$('gateBtn');b.disabled=true;b.textContent='One moment\u2026';
+  postEmail(e,function(ok,msg){
+    if(ok){closeGate(false);toast('Thank you \u2014 check your inbox to confirm')}
+    else{b.disabled=false;b.textContent='Join my newsletter';toast(msg||'That didn\u2019t go through')}
+  });
+}
+function closeGate(sk){$('gate').classList.remove('on');
+  try{localStorage.setItem('quoteGate',sk?'skipped':'done')}catch(e){}}
+function subscribe(){
+  var e=$('newsEmail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(e)){toast('That email doesn\u2019t look right');return}
+  var b=$('newsBtn');b.disabled=true;b.textContent='Subscribing\u2026';
+  postEmail(e,function(ok,msg){
+    b.textContent=ok?'Check your inbox':'Join my newsletter';
+    if(!ok)b.disabled=false;
+    toast(ok?'Almost there \u2014 confirm from the email Kit just sent':(msg||'Couldn\u2019t send'));
+  });
+}
+function close_(id){$(id).classList.remove('on')}
+
+/* ---------- boot ---------- */
+(function(){
+  $('cur').innerHTML=CUR.map(function(c){
+    return '<option value="'+c[0]+'">'+c[0]+' \u2014 '+c[1]+'</option>'}).join('');
+  $('disc').innerHTML=Object.keys(WORK).map(function(k){
+    return '<option value="'+k+'">'+WORK[k].name+'</option>'}).join('');
+  if(!load())$('htax').value='20';
+  renderDelivs();
+  $('disc').addEventListener('change',renderDelivs);
+  document.documentElement.style.setProperty('--docacc',DOC_A);
+  $('docThemes').innerHTML=DOC_THEMES.map(function(t){
+    return '<button class="th" type="button" data-t="'+t[0]+'" aria-pressed="'+(t[0]===DOC_T)+'" '+
+      'onclick="pickDocTheme(\''+t[0]+'\')"><span class="sw" style="background:'+t[2]+'"></span>'+
+      '<span class="nm">'+t[1]+'</span></button>'}).join('');
+  $('docSwatches').innerHTML=DOC_ACCENTS.map(function(c){
+    return '<button class="sw2" type="button" data-c="'+c+'" aria-pressed="'+(c===DOC_A)+'" '+
+      'style="background:'+c+'" onclick="pickDocAcc(\''+c+'\')" aria-label="Accent"></button>'}).join('');
+  $('exp').addEventListener('change',render);
+  FIELDS.forEach(function(k){
+    if(!$(k))return;
+    $(k).addEventListener('input',render);
+    $(k).addEventListener('change',render);
+  });
+  var seen='';try{seen=localStorage.getItem('quoteGate')||''}catch(e){}
+  if(GATE!=='off'&&!seen){
+    if(GATE==='hard'){$('gateSkip').classList.add('hide');
+      $('gateCopy').textContent='This tool is completely free. Join the newsletter and it\u2019s yours.'}
+    $('gate').classList.add('on');
+  }
+  render();
+})();
+</script>
+</body>
+</html>
